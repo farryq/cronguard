@@ -1,0 +1,45 @@
+{
+  "name": "@farryq/cronguard",
+  "version": "0.1.0",
+  "description": "Zero-dependency local Cron & Scheduled Job static auditor — catch impossible dates, midnight thundering herds, every-minute storms, DOM+DOW traps & missing K8s concurrencyPolicy in CI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farryq/cronguard.git"
+  },
+  "homepage": "https://github.com/farryq/cronguard#readme",
+  "bugs": {
+    "url": "https://github.com/farryq/cronguard/issues"
+  },
+  "keywords": [
+    "cron",
+    "crontab",
+    "kubernetes",
+    "github-actions",
+    "devops",
+    "sre",
+    "sarif",
+    "linter",
+    "cli"
+  ],
+  "bin": {
+    "cronguard": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18.0.0" },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}

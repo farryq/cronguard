@@ -1,0 +1,24 @@
+# cronguard
+
+Zero-dependency local **Cron & Scheduled Job** static auditor — catch impossible dates (`Feb 31`), every-minute storms, midnight UTC thundering herds, DOM+DOW OR traps, 6-field mismatches, and missing Kubernetes `CronJob` `concurrencyPolicy` / `timeZone` in CI.
+
+## Quick Start
+
+```bash
+npx @farryq/cronguard --demo
+npx @farryq/cronguard . --sarif > cronguard.sarif
+npx @farryq/cronguard --expr "0 0 31 2 *"
+```
+
+## Rules (8)
+- `CRON001-INVALID-SYNTAX` (Critical) — malformed fields or out-of-range values
+- `CRON002-EVERY-MINUTE-STORM` (High) — `* * * * *` high-frequency storm risk
+- `CRON003-MIDNIGHT-STAMPEDE` (Medium) — `0 0 * * *` UTC midnight contention
+- `CRON004-IMPOSSIBLE-DATE` (High) — e.g. `0 0 31 2 *` (Feb 31 silently never runs)
+- `CRON005-DOM-AND-DOW-TRAP` (Medium) — setting both DOM and DOW (OR semantics)
+- `CRON006-MISSING-TIMEZONE` (Low) — Kubernetes `CronJob` missing `spec.timeZone`
+- `CRON007-MISSING-CONCURRENCY-POLICY` (Medium) — Kubernetes `CronJob` missing `concurrencyPolicy`
+- `CRON008-NON-STANDARD-6-FIELD` (Medium) — 6-field cron in a 5-field scheduler
+
+## License
+MIT
