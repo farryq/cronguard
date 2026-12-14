@@ -40,7 +40,7 @@ export function renderSarif(report: CronReport): string {
         tool: {
           driver: {
             name: "cronguard",
-            version: "0.2.0",
+            version: "0.3.0",
             informationUri: "https://github.com/farryq/cronguard",
           },
         },

@@ -34,3 +34,20 @@ npx @farryq/cronguard . --baseline .cronguard-baseline.json --fail-on high --mar
 ```
 
 Supports optional `.cronguardrc.json` config (`ignoreRules`, `failOn`, `baseline`).
+
+## Inline Suppression & GitHub Action (v0.3.0)
+
+Silence vetted exceptions right at the line of code:
+```text
+// cronguard-disable-next-line RULE_ID
+# cronguard-disable-line
+```
+
+Write reports cleanly to disk with `--output report.sarif`, or use directly in GitHub Actions:
+```yaml
+- uses: farryq/cronguard@v0.3.0
+  with:
+    path: .
+    fail-on: high
+    sarif-file: cronguard.sarif
+```
