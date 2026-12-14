@@ -22,3 +22,15 @@ npx @farryq/cronguard --expr "0 0 31 2 *"
 
 ## License
 MIT
+
+## CI Baseline Diffing & PR Markdown (v0.2.0)
+
+```bash
+# Snapshot existing findings once
+npx @farryq/cronguard . --save-baseline .cronguard-baseline.json
+
+# Fail PRs only on newly introduced issues + emit Markdown summary
+npx @farryq/cronguard . --baseline .cronguard-baseline.json --fail-on high --markdown
+```
+
+Supports optional `.cronguardrc.json` config (`ignoreRules`, `failOn`, `baseline`).
