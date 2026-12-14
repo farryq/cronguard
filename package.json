@@ -1,6 +1,6 @@
 {
   "name": "@farryq/cronguard",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Zero-dependency local Cron & Scheduled Job static auditor — catch impossible dates, midnight thundering herds, every-minute storms, DOM+DOW traps & missing K8s concurrencyPolicy in CI.",
   "type": "module",
   "license": "MIT",
