@@ -51,3 +51,10 @@ Write reports cleanly to disk with `--output report.sarif`, or use directly in G
     fail-on: high
     sarif-file: cronguard.sarif
 ```
+
+
+## Interactive Browser Companion (100% Offline)
+
+Want to translate cron expressions into plain English and preview the next 10 run times visually in your browser?
+- Try **[CronExplain — 100% Offline Cron Debugger](https://cron.qufengyu.com)**
+- Full-stack repo audit: `npx @farryq/repoguard .`
