@@ -159,7 +159,52 @@ export function auditCronExpression(
     });
   }
 
+  if (hourF === "2" && domF === "*") {
+    findings.push({
+      file,
+      line,
+      rule: "CRON009-DST-AMBIGUOUS-HOUR",
+      severity: "low",
+      expression: clean,
+      message: `Cron "${clean}" schedules at 02:xx, which is skipped or doubled during Daylight Saving Time transitions in non-UTC timezones.`,
+      fix: "Run schedules in UTC or shift away from the 02:00–02:59 DST transition window.",
+    });
+  }
+
   return findings;
+}
+
+function countFieldValues(part: string, min: number, max: number): number {
+  const values = new Set<number>();
+  for (const seg of part.split(",")) {
+    const [rangePart, stepPart] = seg.split("/");
+    const step = stepPart ? Math.max(1, Number(stepPart)) : 1;
+    let start = min;
+    let end = max;
+    if (rangePart !== "*") {
+      if (rangePart.includes("-")) {
+        const [a, b] = rangePart.split("-").map(Number);
+        start = a;
+        end = b;
+      } else {
+        start = Number(rangePart);
+        end = start;
+      }
+    }
+    for (let v = start; v <= end; v += step) values.add(v);
+  }
+  return Math.max(1, values.size);
+}
+
+export function estimateMonthlyRuns(expr: string): number {
+  const fields = expr.trim().replace(/^['"]|['"]$/g, "").trim().split(/\s+/);
+  if (fields.length !== 5) return 0;
+  const mins = countFieldValues(fields[0], 0, 59);
+  const hours = countFieldValues(fields[1], 0, 23);
+  const doms = fields[2] === "*" ? 30 : Math.min(30, countFieldValues(fields[2], 1, 31));
+  const dows = fields[4] === "*" ? 7 : Math.min(7, countFieldValues(fields[4], 0, 6));
+  const daysPerMonth = fields[2] !== "*" ? doms : Math.round((dows / 7) * 30);
+  return mins * hours * Math.max(1, daysPerMonth);
 }
 
 export function lintFileContent(content: string, fileLabel = "cron.yml"): { count: number; findings: CronFinding[] } {
